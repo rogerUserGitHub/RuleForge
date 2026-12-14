@@ -1,0 +1,7 @@
+dist
+dist-offline
+node_modules
+tests/fixtures
+package-lock.json
+SPEC.md
+docs

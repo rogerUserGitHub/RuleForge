@@ -1,0 +1,478 @@
+{
+  "hashcat": "v8.1.0",
+  "words": [
+    "password",
+    "pASSword",
+    "bella",
+    "London",
+    "a",
+    "Café",
+    "abcdefghijklmnopq",
+    "P@ss w0rd",
+    "aaa"
+  ],
+  "cases": [
+    {
+      "rule": ":",
+      "outputs": [
+        "password",
+        "pASSword",
+        "bella",
+        "London",
+        "a",
+        "Café",
+        "abcdefghijklmnopq",
+        "P@ss w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "l",
+      "outputs": [
+        "password",
+        "password",
+        "bella",
+        "london",
+        "a",
+        "café",
+        "abcdefghijklmnopq",
+        "p@ss w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "u",
+      "outputs": [
+        "PASSWORD",
+        "PASSWORD",
+        "BELLA",
+        "LONDON",
+        "A",
+        "CAFé",
+        "ABCDEFGHIJKLMNOPQ",
+        "P@SS W0RD",
+        "AAA"
+      ]
+    },
+    {
+      "rule": "c",
+      "outputs": [
+        "Password",
+        "Password",
+        "Bella",
+        "London",
+        "A",
+        "Café",
+        "Abcdefghijklmnopq",
+        "P@ss w0rd",
+        "Aaa"
+      ]
+    },
+    {
+      "rule": "C",
+      "outputs": [
+        "pASSWORD",
+        "pASSWORD",
+        "bELLA",
+        "lONDON",
+        "a",
+        "cAFé",
+        "aBCDEFGHIJKLMNOPQ",
+        "p@SS W0RD",
+        "aAA"
+      ]
+    },
+    {
+      "rule": "t",
+      "outputs": [
+        "PASSWORD",
+        "PassWORD",
+        "BELLA",
+        "lONDON",
+        "A",
+        "cAFé",
+        "ABCDEFGHIJKLMNOPQ",
+        "p@SS W0RD",
+        "AAA"
+      ]
+    },
+    {
+      "rule": "T0",
+      "outputs": [
+        "Password",
+        "PASSword",
+        "Bella",
+        "london",
+        "A",
+        "café",
+        "Abcdefghijklmnopq",
+        "p@ss w0rd",
+        "Aaa"
+      ]
+    },
+    {
+      "rule": "T3",
+      "outputs": [
+        "pasSword",
+        "pASsword",
+        "belLa",
+        "LonDon",
+        "a",
+        "Café",
+        "abcDefghijklmnopq",
+        "P@sS w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "T9",
+      "outputs": [
+        "password",
+        "pASSword",
+        "bella",
+        "London",
+        "a",
+        "Café",
+        "abcdefghiJklmnopq",
+        "P@ss w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "TA",
+      "outputs": [
+        "password",
+        "pASSword",
+        "bella",
+        "London",
+        "a",
+        "Café",
+        "abcdefghijKlmnopq",
+        "P@ss w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "TG",
+      "outputs": [
+        "password",
+        "pASSword",
+        "bella",
+        "London",
+        "a",
+        "Café",
+        "abcdefghijklmnopQ",
+        "P@ss w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "r",
+      "outputs": [
+        "drowssap",
+        "drowSSAp",
+        "alleb",
+        "nodnoL",
+        "a",
+        "��faC",
+        "qponmlkjihgfedcba",
+        "dr0w ss@P",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "d",
+      "outputs": [
+        "passwordpassword",
+        "pASSwordpASSword",
+        "bellabella",
+        "LondonLondon",
+        "aa",
+        "CaféCafé",
+        "abcdefghijklmnopqabcdefghijklmnopq",
+        "P@ss w0rdP@ss w0rd",
+        "aaaaaa"
+      ]
+    },
+    {
+      "rule": "$!",
+      "outputs": [
+        "password!",
+        "pASSword!",
+        "bella!",
+        "London!",
+        "a!",
+        "Café!",
+        "abcdefghijklmnopq!",
+        "P@ss w0rd!",
+        "aaa!"
+      ]
+    },
+    {
+      "rule": "$ ",
+      "outputs": [
+        "password ",
+        "pASSword ",
+        "bella ",
+        "London ",
+        "a ",
+        "Café ",
+        "abcdefghijklmnopq ",
+        "P@ss w0rd ",
+        "aaa "
+      ]
+    },
+    {
+      "rule": "^1",
+      "outputs": [
+        "1password",
+        "1pASSword",
+        "1bella",
+        "1London",
+        "1a",
+        "1Café",
+        "1abcdefghijklmnopq",
+        "1P@ss w0rd",
+        "1aaa"
+      ]
+    },
+    {
+      "rule": "^ ",
+      "outputs": [
+        " password",
+        " pASSword",
+        " bella",
+        " London",
+        " a",
+        " Café",
+        " abcdefghijklmnopq",
+        " P@ss w0rd",
+        " aaa"
+      ]
+    },
+    {
+      "rule": "sa@",
+      "outputs": [
+        "p@ssword",
+        "pASSword",
+        "bell@",
+        "London",
+        "@",
+        "C@fé",
+        "@bcdefghijklmnopq",
+        "P@ss w0rd",
+        "@@@"
+      ]
+    },
+    {
+      "rule": "ss$",
+      "outputs": [
+        "pa$$word",
+        "pASSword",
+        "bella",
+        "London",
+        "a",
+        "Café",
+        "abcdefghijklmnopq",
+        "P@$$ w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "@a",
+      "outputs": [
+        "pssword",
+        "pASSword",
+        "bell",
+        "London",
+        "",
+        "Cfé",
+        "bcdefghijklmnopq",
+        "P@ss w0rd",
+        ""
+      ]
+    },
+    {
+      "rule": "@s",
+      "outputs": [
+        "paword",
+        "pASSword",
+        "bella",
+        "London",
+        "a",
+        "Café",
+        "abcdefghijklmnopq",
+        "P@ w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "[",
+      "outputs": [
+        "assword",
+        "ASSword",
+        "ella",
+        "ondon",
+        "",
+        "afé",
+        "bcdefghijklmnopq",
+        "@ss w0rd",
+        "aa"
+      ]
+    },
+    {
+      "rule": "]",
+      "outputs": [
+        "passwor",
+        "pASSwor",
+        "bell",
+        "Londo",
+        "",
+        "Caf�",
+        "abcdefghijklmnop",
+        "P@ss w0r",
+        "aa"
+      ]
+    },
+    {
+      "rule": "[[",
+      "outputs": [
+        "ssword",
+        "SSword",
+        "lla",
+        "ndon",
+        "",
+        "fé",
+        "cdefghijklmnopq",
+        "ss w0rd",
+        "a"
+      ]
+    },
+    {
+      "rule": "]]",
+      "outputs": [
+        "passwo",
+        "pASSwo",
+        "bel",
+        "Lond",
+        "",
+        "Caf",
+        "abcdefghijklmno",
+        "P@ss w0",
+        "a"
+      ]
+    },
+    {
+      "rule": "c sa@ so0 $!",
+      "outputs": [
+        "P@ssw0rd!",
+        "P@ssw0rd!",
+        "Bell@!",
+        "L0nd0n!",
+        "A!",
+        "C@fé!",
+        "Abcdefghijklmn0pq!",
+        "P@ss w0rd!",
+        "A@@!"
+      ]
+    },
+    {
+      "rule": "^4 ^2 ^0 ^2",
+      "outputs": [
+        "2024password",
+        "2024pASSword",
+        "2024bella",
+        "2024London",
+        "2024a",
+        "2024Café",
+        "2024abcdefghijklmnopq",
+        "2024P@ss w0rd",
+        "2024aaa"
+      ]
+    },
+    {
+      "rule": "cT0",
+      "outputs": [
+        "password",
+        "password",
+        "bella",
+        "london",
+        "a",
+        "café",
+        "abcdefghijklmnopq",
+        "p@ss w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "r c",
+      "outputs": [
+        "Drowssap",
+        "Drowssap",
+        "Alleb",
+        "Nodnol",
+        "A",
+        "��fac",
+        "Qponmlkjihgfedcba",
+        "Dr0w ss@p",
+        "Aaa"
+      ]
+    },
+    {
+      "rule": "d ]",
+      "outputs": [
+        "passwordpasswor",
+        "pASSwordpASSwor",
+        "bellabell",
+        "LondonLondo",
+        "a",
+        "CaféCaf�",
+        "abcdefghijklmnopqabcdefghijklmnop",
+        "P@ss w0rdP@ss w0r",
+        "aaaaa"
+      ]
+    },
+    {
+      "rule": "u l",
+      "outputs": [
+        "password",
+        "password",
+        "bella",
+        "london",
+        "a",
+        "café",
+        "abcdefghijklmnopq",
+        "p@ss w0rd",
+        "aaa"
+      ]
+    },
+    {
+      "rule": "sa@sa4",
+      "outputs": [
+        "p@ssword",
+        "pASSword",
+        "bell@",
+        "London",
+        "@",
+        "C@fé",
+        "@bcdefghijklmnopq",
+        "P@ss w0rd",
+        "@@@"
+      ]
+    },
+    {
+      "rule": "c $1 $9 $9 $8",
+      "outputs": [
+        "Password1998",
+        "Password1998",
+        "Bella1998",
+        "London1998",
+        "A1998",
+        "Café1998",
+        "Abcdefghijklmnopq1998",
+        "P@ss w0rd1998",
+        "Aaa1998"
+      ]
+    }
+  ]
+}

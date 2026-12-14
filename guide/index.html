@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <!--RF_HEAD:guide-->
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!--RF_HEADER:guide-->
+    <main class="guide" id="main">
+      <header class="guide-head">
+        <p class="guide-kicker">Guide</p>
+        <h1>Targeted password cracking with hashcat, step by step</h1>
+        <p class="guide-lead">
+          When <code>rockyou.txt</code> and <code>best64.rule</code> don't crack the hash, the
+          password is usually built from something about the target: a pet, a city, the company
+          name, plus a capital letter, a year and a symbol to meet the password policy.
+          <strong>RuleForge</strong> turns what you found into a custom wordlist, hashcat rules, a
+          password-policy filter and the exact commands to run. It is made for
+          <strong>OSCP</strong>, <strong>CPTS</strong>, Hack The Box and real pentests.
+        </p>
+      </header>
+
+      <section class="guide-block" aria-labelledby="g-what">
+        <h2 id="g-what">What RuleForge generates</h2>
+        <ul class="guide-grid">
+          <li>
+            <h3>Custom wordlist</h3>
+            <p>
+              <code>words.list</code> from your OSINT, with seasons, months, common bases and an
+              optional CeWL spider of the target website.
+            </p>
+          </li>
+          <li>
+            <h3>Case &amp; leetspeak rules</h3>
+            <p>
+              <code>case.rule</code>: capitalise, upper, toggle, and leet swaps like
+              <code>sa@ so0 se3</code>.
+            </p>
+          </li>
+          <li>
+            <h3>Suffix &amp; prefix rules</h3>
+            <p>
+              <code>suffix.rule</code>: numbers, years, birthdays and symbols, e.g.
+              <code>$2 $0 $2 $4 $!</code>.
+            </p>
+          </li>
+          <li>
+            <h3>Password policy filter</h3>
+            <p>
+              <code>grep</code>/<code>awk</code> chain that keeps only candidates the policy allows
+              (length, upper, lower, digit, symbol, 3 of 4).
+            </p>
+          </li>
+          <li>
+            <h3>hashcat command</h3>
+            <p>
+              Hash type detection (<code>-m</code>), <code>/etc/shadow</code> and secretsdump
+              parsing, <code>--username</code>, <code>-O</code>, <code>-w</code>,
+              <code>--show</code>.
+            </p>
+          </li>
+          <li>
+            <h3>Mask attacks</h3>
+            <p>
+              <code>-a 3</code>, hybrid <code>-a 6</code>/<code>-a 7</code>, custom charsets,
+              <code>--increment</code>, <code>.hcmask</code> files and a keyspace and time
+              calculator.
+            </p>
+          </li>
+          <li>
+            <h3>Password spraying</h3>
+            <p>
+              Short, policy-filtered lists and <code>nxc</code> / <code>hydra</code> commands for
+              SMB, WinRM, SSH, RDP, FTP and web logins.
+            </p>
+          </li>
+          <li>
+            <h3>Paste-ready scripts</h3>
+            <p>
+              Copy step by step, copy everything at once into bash or zsh, or download
+              <code>ruleforge.sh</code>.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="guide-block" aria-labelledby="g-steps">
+        <h2 id="g-steps">How it works</h2>
+        <ol class="guide-steps">
+          <li>
+            <h3>Target</h3>
+            <p>
+              Paste the hashes (plain, <code>user:hash</code>, <code>/etc/shadow</code> or
+              secretsdump). RuleForge detects the type and picks <code>-m</code>. Or choose an
+              online login to spray.
+            </p>
+          </li>
+          <li>
+            <h3>Words</h3>
+            <p>
+              Everything you found about the target, plus optional seasons, months, common bases and
+              a CeWL spider of their website.
+            </p>
+          </li>
+          <li>
+            <h3>Case &amp; leet</h3>
+            <p>
+              How users capitalise and swap letters: <code>c</code>, <code>u</code>,
+              <code>sa@</code>, <code>so0</code>. Written to <code>case.rule</code>.
+            </p>
+          </li>
+          <li>
+            <h3>Suffixes</h3>
+            <p>
+              What users add to meet the policy: numbers, years, birthdays and symbols. Written to
+              <code>suffix.rule</code> (and <code>prefix.rule</code>).
+            </p>
+          </li>
+          <li>
+            <h3>Policy</h3>
+            <p>
+              The password policy as a <code>grep</code>/<code>awk</code> filter, so only candidates
+              the system would accept are tried.
+            </p>
+          </li>
+          <li>
+            <h3>Attack</h3>
+            <p>
+              hashcat options (<code>-O</code>, <code>-w</code>, <code>--username</code>,
+              <code>-o</code>) or an <code>nxc</code> / <code>hydra</code> spray.
+            </p>
+          </li>
+          <li>
+            <h3>Run</h3>
+            <p>
+              Copy each step, copy everything into bash or zsh at once, or download
+              <code>ruleforge.sh</code>. The live preview shows the candidates before you run
+              anything.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="guide-block" aria-labelledby="g-example">
+        <h2 id="g-example">Example: from “bella” to Bell@2024!</h2>
+        <p>
+          Two words found during enumeration, a few leet swaps, and years with a symbol. The
+          commands RuleForge writes look like this:
+        </p>
+        <pre class="guide-code"><code>cat &gt; words.list &lt;&lt;'RF_EOF'
+bella
+london
+RF_EOF
+
+cat &gt; case.rule &lt;&lt;'RF_EOF'
+:
+c
+c sa@
+c so0
+c sa@ so0
+RF_EOF
+
+hashcat words.list -r case.rule -r suffix.rule --stdout | LC_ALL=C sort -u &gt; mut.list
+LC_ALL=C grep -E '^.{8,}$' mut.list | LC_ALL=C grep '[A-Z]' | LC_ALL=C grep '[a-z]' | LC_ALL=C grep '[0-9]' &gt; policy.list
+hashcat -m 1000 -a 0 hash.txt policy.list</code></pre>
+        <p>
+          2 words × 5 case rules × 176 suffix rules = 1,760 candidates, 1,056 after removing
+          duplicates and 476 after the policy filter, including <code>Bell@2024!</code> and
+          <code>L0nd0n2023!</code>.
+        </p>
+      </section>
+      <p class="guide-cta">
+        <a class="btn btn-primary" href="/">Open the builder</a>
+        <a class="btn" href="/faq/">Read the FAQ</a>
+      </p>
+    </main>
+    <!--RF_FOOTER-->
+    <script type="module" src="/src/staticPage.ts"></script>
+  </body>
+</html>

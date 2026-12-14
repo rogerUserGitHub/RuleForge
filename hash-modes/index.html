@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <!--RF_HEAD:hash-modes-->
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!--RF_HEADER:hash-modes-->
+    <main class="guide" id="main">
+      <header class="guide-head">
+        <p class="guide-kicker">Cheat sheet</p>
+        <h1>hashcat hash modes <span class="nowrap">(-m)</span> for common hashes</h1>
+        <p class="guide-lead">
+          hashcat has to be told what kind of hash it is cracking with <code>-m</code>. These are
+          the modes you meet most in OSCP, CPTS and internal pentests, with where each hash usually
+          comes from. Slow hashes (bcrypt, sha512crypt, yescrypt) need short, targeted wordlists.
+        </p>
+      </header>
+
+      <section class="guide-block" aria-labelledby="g-modes">
+        <h2 id="g-modes">Common hashcat modes</h2>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">Mode</th>
+                <th scope="col">Hash type</th>
+                <th scope="col">Where you find it</th>
+                <th scope="col">Looks like</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!--RF_HASH_MODES-->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guide-block" aria-labelledby="g-identify">
+        <h2 id="g-identify">How to identify a hash</h2>
+        <ul class="guide-list">
+          <li>
+            Run <code>hashcat --identify hash.txt</code> for a list of candidate modes, and
+            <code>hashcat -m 1800 --hash-info</code> to see an example of one mode.
+          </li>
+          <li>
+            <strong>32 hex characters</strong> are either MD5 (<code>-m 0</code>, usually from a web
+            app database) or NTLM (<code>-m 1000</code>, from SAM or secretsdump). The hash looks
+            the same; where you found it decides.
+          </li>
+          <li>
+            <strong>/etc/shadow</strong> lines have extra fields hashcat rejects. Keep
+            <code>user:hash</code> and crack with <code>--username</code>:
+            <code>grep '\$' shadow.txt | cut -d: -f1,2 &gt; hash.txt</code>.
+          </li>
+          <li>
+            <strong>secretsdump / pwdump</strong> lines are <code>user:rid:lm:nt:::</code>. Keep the
+            NT part: <code>cut -d: -f1,4 secretsdump.txt &gt; hash.txt</code>, then
+            <code>-m 1000 --username</code>.
+          </li>
+          <li>
+            <strong>A wrong <code>-m</code> gives no error</strong>, just no results. If an exam or
+            lab hash runs for hours, check the mode first.
+          </li>
+        </ul>
+      </section>
+      <p class="guide-cta">
+        <a class="btn btn-primary" href="/">Open the builder</a>
+        <a class="btn" href="/faq/">Read the FAQ</a>
+      </p>
+    </main>
+    <!--RF_FOOTER-->
+    <script type="module" src="/src/staticPage.ts"></script>
+  </body>
+</html>
