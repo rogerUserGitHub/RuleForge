@@ -18,7 +18,7 @@ import type { PageId } from './src/seo/nav.ts'
 const SITE_URL = (
   process.env.SITE_URL ??
   process.env.URL ??
-  'https://ruleforge.netlify.app'
+  'https://rule-forge.netlify.app'
 ).replace(/\/+$/, '')
 
 /** Fills the placeholders in the HTML pages and writes robots.txt + sitemap.xml. */
